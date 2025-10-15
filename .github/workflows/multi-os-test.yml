@@ -19,7 +19,7 @@ jobs:
           cat test-ubuntu.txt
           echo "Ubuntu tests completed"
 
-  test-windows:
+   test-windows:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
