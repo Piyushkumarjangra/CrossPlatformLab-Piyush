@@ -1,0 +1,34 @@
+name: Multi-OS Testing - Piyush Kumar
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+   test-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ubuntu Test Steps
+        run: |
+          echo "Testing on Ubuntu..."
+          uname -a
+          echo "Ubuntu test by Piyush" > test-ubuntu.txt
+          cat test-ubuntu.txt
+          echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Windows Test Steps
+        run: |
+          echo "Testing on Windows..."
+          echo %OS%
+          echo "Windows test by Piyush" > test-windows.txt
+          type test-windows.txt
+          echo "Windows tests completed"
